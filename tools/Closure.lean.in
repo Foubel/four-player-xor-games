@@ -1,0 +1,40 @@
+import Lean
+import Four
+open Lean Lean.Elab Lean.Elab.Command
+
+set_option maxHeartbeats 0
+run_cmd do
+  let env ← getEnv
+  let h ← IO.FS.Handle.mk (← IO.getEnv "CLOSURE_OUT").get! .write
+  let getMod := fun (nm : Name) =>
+    match env.getModuleIdxFor? nm with
+    | none => Name.anonymous
+    | some i => env.header.moduleNames[i.toNat]!
+  let mut todo : List Name := [CONSTANTS]
+  let mut reached : Std.HashSet Name := {}
+  let mut count := 0
+  while !todo.isEmpty do
+    let n := todo.head!
+    todo := todo.tail!
+    if reached.contains n then continue
+    reached := reached.insert n
+    let some ci := env.find? n | throwError "absent {n}"
+    let m := getMod n
+    let mut ds : Array String := #[]
+    for k in ci.getUsedConstantsAsSet do
+      ds := ds.push k.toString
+      if !reached.contains k then todo := k :: todo
+    let kind := match ci with
+      | .thmInfo _ => "theorem"
+      | .axiomInfo _ => "axiom"
+      | .defnInfo _ => "def"
+      | .opaqueInfo _ => "opaque"
+      | .inductInfo _ => "inductive"
+      | .ctorInfo _ => "constructor"
+      | .recInfo _ => "recursor"
+      | .quotInfo _ => "quot"
+    if kind == "axiom" then IO.println s!"axiom: {n}"
+    h.putStrLn (String.intercalate "\t" (n.toString :: m.toString :: kind :: ds.toList))
+    count := count + 1
+  h.flush
+  IO.println s!"indexed {count}"

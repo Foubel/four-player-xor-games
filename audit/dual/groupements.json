@@ -1,0 +1,23 @@
+[
+  {
+    "n": 2,
+    "rows_N": [
+      2,
+      3
+    ],
+    "partitions": 65,
+    "Z4_solutions": 65,
+    "F2_quadratic_solutions": 44
+  },
+  {
+    "n": 3,
+    "rows_N": [
+      2,
+      4,
+      3
+    ],
+    "partitions": 65,
+    "Z4_solutions": 65,
+    "F2_quadratic_solutions": 51
+  }
+]

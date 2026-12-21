@@ -1,0 +1,23 @@
+name = "fourXor"
+version = "1.0.0"
+defaultTargets = ["Four"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Four"
+
+[[lean_lib]]
+name = "PFR"
+roots = ["PFR"]
+globs = ["PFR.+"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "AddCombi"
+roots = ["AddCombi"]
+globs = ["AddCombi.+"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}

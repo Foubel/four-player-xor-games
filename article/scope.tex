@@ -1,0 +1,134 @@
+\section{Scope, attribution and checks}\label{sec:scope}
+
+\paragraph{What the comparison with small games shows.}
+The eight-clause Klein game in \cite[Table~1, Theorems~1.1 and 4.2]{Tang}
+has four active questions per player. With the uniform weights, the
+all-positive strategy already has bias $3/4$, since just one target is
+negative. A manuscript of He \cite[Theorem~3]{He} gives a finite tensor
+strategy for the same signed support. Failure of phase factorization
+in a fixed game makes the maximum complex product correlation strictly
+less than one by compactness. Freezing all but one coordinate gives the
+same strict bound for every XOR power. This supplies no rate of decay.
+In particular Braverman and Minzer's parallel repetition theorem
+\cite[Theorem~1.3]{BM} concerns success in all coordinates.
+An XOR of the targets defines a different event. Their ordered contradiction
+criterion \cite[Lemmas~2.3 and 3.5]{BM} for exponential correlation decay
+uses the absence of a commuting embedding, whereas our games have a perfect
+tensor realization. The games constructed here use matrices selected jointly
+in all $d$ coordinates. The Klein support also illustrates the role of
+pair surjectivity in Proposition~\ref{prop:binary}. Its eight points
+form a binary subspace, namely the constant tuples plus their translate
+by $(0,a,b,a+b)$ in the notation of \cite{Tang}. They cannot cover any
+product of two four-element question sets.
+
+\paragraph{Which tools are being used.}
+The conditional replacements, rectangle argument and dimension estimate
+are indebted to Barez \cite{Bare}. The frequency graph and direct-factor
+steps have the antecedents described in Section~\ref{sec:inverse}.
+The use of commuting subgroups of modulated translations is related to
+stabilizer testing, for example \cite[\S2.2.2]{BCDG}.
+For Schmidt states and the fixed clique-wise resources of
+\cite[Theorems~1--2]{BBLV}, the quantum bias is at most a constant
+times the classical bias. Such a restriction on the shared state
+would therefore preclude our conclusion.
+Our construction uses the four-layer obstruction of
+Proposition~\ref{prop:ob} and the separation between scalar phases and
+projective translations. The proof does not require the shared state to
+be a qubit stabilizer state or the local observables to be Pauli products.
+We make no independent priority claim for the polynomial inverse theorem,
+the binary splitting lemma or the rounding constants. In particular our elementary $1/4$ in
+Proposition~\ref{prop:binary} suffices to exclude separation. Once the
+local phases are known, equatorial measurements on the four-qubit GHZ
+state realize their signed product, and the angle-game result
+\cite[Theorem~1.2 and Table~1]{BB} gives the stronger bias bound $1/3$.
+
+\paragraph{Why grouping the six players does not suffice.}
+A result of Diao \cite[Theorem~1]{Diao} is particularly relevant to
+this comparison. Every pure qubit stabilizer state on at most four
+parties can be transformed by party-local Clifford unitaries into a
+uniform superposition $\ket{\mathcal C}$ over a binary linear code
+$\mathcal C$, with positive amplitudes. Group the six laboratories of
+\cite{Bare} into four, allowing each group the entire list of its
+questions and using the product of its answers. The joint state is still
+a pure stabilizer state. Each group's product observable is a Pauli up
+to phase, which remains true after the local Clifford transformation.
+In the new coordinates it has the form $\alpha_i X(x_i)Z(z_i)$,
+with all three data determined locally. For concatenated labels $x,z$,
+\[
+ \bra{\mathcal C}X(x)Z(z)\ket{\mathcal C}
+ =\1_{x\in\mathcal C}\1_{z\in\mathcal C^\perp}.
+\]
+Indeed a shift either preserves the code or takes it to a disjoint
+coset, and the modulation averages to zero unless trivial on the code.
+Perfection now forces $s=\prod_i\alpha_i$ on every clause. This gives
+a dimension-independent classical lower bound. Thus direct grouping
+cannot yield the desired separation, even when the grouped support
+fails pair surjectivity.
+
+The same result already implies Lemma~\ref{lem:split}. Quotient by the
+radicals and identify the remaining forms, in units of $1/2$, with local
+binary symplectic forms. The image of $E$ is isotropic. Extend it to
+a Lagrangian in their direct sum. This is the label space of a pure
+stabilizer state, as is seen by lifting a basis to independent commuting
+Hermitian Paulis and taking their common positive eigenspace. The product
+of their positive projectors has trace one, since only its identity term
+has nonzero trace. In Diao's local coordinates the Lagrangian becomes
+$\mathcal C\oplus\mathcal C^\perp$. The forms
+$b_i((x,z),(x',z'))=z\cdot x'/2$ have the desired skew parts and sum
+to zero on this space. Pull them back. Compare also
+\cite[Lemmas~4--5, equation~(9)]{Diao}. Section~\ref{sec:binary} gives
+a direct proof under our pair hypothesis and separately establishes the
+passage from arbitrary ordered relations to forms. Neither the construction
+nor the formal proof uses the stabilizer classification.
+
+\paragraph{A small exact certificate.}
+For $d=2$, take $M_{12}=E_{11}$, $M_{13}=E_{12}$ and $M_{23}=E_{21}$
+in one-based matrix-unit notation. Only scalar matrices commute with all
+three, which suffices for Lemma~\ref{lem:count} at this size. Here is a
+check independent of the counting argument. Order the sixteen coordinates
+by $u=4i+2a+h$ with $a,h\in\{0,1\}$, where $h$ selects the copy of $R$.
+Put $q_u=2^{10-e_i}$ and write the matrix of the form in units of $1/1024$
+as $\Omega=\bigoplus_i q_{4i}(J\otimes\diag(1,-1))$. Take its strictly
+upper triangular part $C_0$. Every candidate matrix for $B$ is
+$C_0+\sum_{a\le b} x_{ab} S_{ab}$, where $S_{ab}$ has value
+$\max(q_a,q_b)$ at $(a,b),(b,a)$ and zero elsewhere, with just one
+entry on the diagonal. Set $F(C)=CT-T\tr C$ and form the system
+$Ax=b$ with columns $F(S_{ab})$ and right side $-F(C_0)$,
+flattening $(u,v)$ to $16u+v$ starting at zero. The following nine rows
+suffice modulo $1024$.
+\[
+\begin{array}{c|ccc}
+\text{row indices}&7,22,23&15,30,31&111,126,127\\ \hline
+\text{weight per row}&2&8&16
+\end{array}
+\]
+The indicated functional kills all $136$ columns and takes value $512$
+on $b$. This is also obtained by adding the contractions for edges $01,03,13$
+in~\eqref{eq:isolate}. Replacing the three special matrices by identities
+gives the negative control $F(C_0)=0$. These checks test exact splitting
+in a small instance. The uniform rank estimate comes from the proof.
+
+\paragraph{Formal record and use of AI.}
+The accompanying Lean~4 development uses Mathlib, the collaborative
+\texttt{teorth/pfr} project \cite{PFR} and the \texttt{add-combi} library
+\cite{AC}. The proofs instantiate the binary-matrix construction in this
+article. The finite-sum proof of~\eqref{eq:rad} supplies the rate.
+The external mathematical sources give context and earlier results.
+The declaration \texttt{Four.XOR.threshold} gives the equivalence for
+every positive $t$ in one model with a joint law on all question tuples.
+
+The Lean sources and verification scripts are available at
+\url{https://github.com/Foubel/four-player-xor-games/tree/v1.0.0}.
+
+\paragraph{AI use and contributor roles.}
+This work was produced primarily with OpenAI Codex (GPT-6.3 Astra). Codex found the mixed-torsion construction in this work, developed the mathematical arguments, searched for counterexamples, drafted and revised the manuscript, and wrote the Lean formalization and verification scripts using the libraries credited above. Codex also performed the computational checks and assisted with the literature review.
+
+Fouad Belhia directed the investigation, selected the four-player problem for further study, requested adversarial checks and formal verification, and directed preparation for release. He relayed advice from Anthropic Claude on the Lake configuration for PFR and AddCombi. The contributor credit does not claim that he devised the construction or independently proved the results.
+
+AI-assisted checks and formal verification do not constitute independent human peer review. Formal verification concerns the encoded statements and their proofs. Interpreting those statements and assessing priority require separate judgment.
+
+\paragraph{License.}
+This manuscript is offered under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+to the extent of the rights held by the contributor. Third-party
+materials retain their own terms.

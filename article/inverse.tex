@@ -1,0 +1,196 @@
+\section{Quantitative quadratic inversion in the required groups}\label{sec:inverse}
+For a complex function on a finite abelian group $G$ put
+$\Delta_h f(x)=f(x+h)\overline{f(x)}$ and
+\[
+  \|f\|_{U^3}^8=\E_{h,k,l,x}\Delta_l\Delta_k\Delta_h f(x).
+\]
+We use multiplicative notation for character values, additive notation
+for the dual group and $\widehat f(\xi)=\E_x f(x)\overline{\xi(x)}$.
+The eighth moment is real and nonnegative by averaging the last difference.
+
+\begin{thm}\label{thm:inverse}
+Suppose $2^m G=0$, $m\ge1$, and $|f|\le1$. If $0<\delta\le\|f\|_{U^3}^8$,
+some quadratic $Q:G\to\T$ satisfies
+\[
+ \abs{\E_x f(x)e(-Q(x))}
+   \ge (\theta\rho)^{2m+1}\rho^m,\qquad
+ \theta=\delta/2,\quad \rho=\theta(\theta^4/2)^{b_m},
+\]
+where $b_m=4+m+28(256\cdot 2^{3m}+1)$.
+In particular the bound is polynomial in the threshold for each fixed $m$.
+\end{thm}
+The use of the eighth moment as input matters for the exponents below.
+The trivial group causes no exception. The proof follows the frequency
+graph method of Green and Tao \cite[Proposition~5.4]{GT}, with an explicit
+energy estimate. It uses the bounded-torsion covering theorem of Gowers,
+Green, Manners and Tao \cite[Theorem~1.1]{GGMT} and a complemented subgroup
+as in \cite[Proposition~4.4 and Remark~4.9]{CGS}. We spell out the passage
+from a frequency coset to a global scalar phase, including the treatment
+of vertical characters.
+
+\subsection{A graph with many parallelograms}
+Let $N=|G|$. By Parseval,
+\begin{equation}\label{eq:parseval}
+ \E_h\abs{\E_x F(x+h)\overline{L(x)}}^2
+  =\sum_\xi |\widehat F(\xi)|^2|\widehat L(\xi)|^2
+  \le \max_\xi|\widehat F(\xi)|^2
+\end{equation}
+if $\E |L|^2\le1$. Apply this with $F=L=\Delta_h f$ for each fixed $h$
+and average over $h$. For a maximizing frequency $\xi_h$,
+$c_h=|\widehat{\Delta_h f}(\xi_h)|^2$ satisfies $\E_h c_h\ge\delta$.
+Let $J_0=\{h:c_h\ge\theta\}$ and
+$\Gamma=\{(h,\xi_h):h\in J_0\}$. Then
+$M=\E_h\1_{J_0}(h)c_h\ge\theta$ and
+$\theta N\le|\Gamma|\le N$.
+
+Denote by $E(\Gamma)$ the number of ordered additive quadruples with
+equal pair sums. We claim $E(\Gamma)\ge M^4N^3$.
+For $a_k(h)=\1_{J_0}(h)\overline{\xi_h(k)}$ and $b_k=\Delta_k f$,
+expanding the square in $c_h$ gives
+\[
+ M=\E_k\E_h a_k(h)\E_x b_k(x+h)\overline{b_k(x)}.
+\]
+At fixed $k$ the last two averages are a weighted sum of
+$\widehat a_k(-\xi)$ with weights $|\widehat b_k(\xi)|^2$ of total at
+most one. Their modulus to the fourth power is at most
+$\sum_\xi|\widehat a_k(\xi)|^4=\|a_k\|_{U^2}^4$.
+By convexity $M^4\le\E_k\|a_k\|_{U^2}^4$. On expanding the parallelogram
+average, orthogonality in $k$ keeps exactly those four vertices in $J_0$
+whose frequencies obey the same additive relation. Every ordered additive
+quadruple of the graph arises once, proving the claim.
+
+Set $K=\theta^{-4}$. We have $|\Gamma|^3\le K E(\Gamma)$. The
+Balog--Szemer\'edi--Gowers lemma in the form \cite[\texttt{BSG\_self'}]{AC}
+yields a nonempty $B\subseteq\Gamma$ with
+$|\Gamma|\le16K|B|$ and $|B-B|\le 2^{14}K^6|B|$.
+For the sumset, the Pl\"unnecke--Ruzsa inequality gives
+$|B+B|\le |B-B|^2/|B|\le(2K)^{28}|B|$.
+More explicitly, a nonempty $X\subseteq B$ minimizing
+$|X-B|/|X|$ has $|X-B-B|\le (|B-B|/|B|)^2|X|$
+by the minimal-growth form of the inequality.
+This bounds $|B+B|$ by translating $-B-B$ into $X-B-B$.
+The bounds $|\Gamma|\le(2K)^4|B|$ and $|B+B|\le(2K)^{28}|B|$
+also follow from \cite[Theorem~5.2]{GT}, which gives $64K$ and
+$2^{42}K^6$ for the size and difference ratios, since $K\ge16$.
+Both $G$ and $\widehat G$ are killed by $2^m$. In this case the explicit
+covering bound in \cite[\texttt{torsion\_PFR}]{PFR} gives a subgroup
+$H\le G\times\widehat G$, $|H|\le |B|$, and at most
+$2^m((2K)^{28})^{256\cdot 2^{3m}+1}$ translates covering $B$.
+Here the published covering theorem has an implicit exponent constant.
+We use its explicit formal version, with $2^m\le(2K)^m$.
+One translate $z_0+H$ thus contains at least $\rho N$ points of $\Gamma$,
+since $|\Gamma|\ge\theta N$ and $|\Gamma|/|B|\le(2K)^4$. Write $\pi(h,\xi)=h$. The first coordinates
+of those points are distinct, so
+\begin{equation}\label{eq:popular}
+ [G:\pi H]\le \rho^{-1},\qquad |H|\le N.
+\end{equation}
+
+\subsection{Modulated translations and the radical}\label{sec:rad}
+For $z=(h,\xi)$ define $V_z f(x)=\overline{\xi(x)}f(x+h)$.
+These unitaries satisfy
+$V_zV_w=\overline{\eta(h)}V_{z+w}$ for $w=(k,\eta)$.
+Our inner product $\langle u,v\rangle=\E_x u(x)\overline{v(x)}$
+is linear in the first variable. With $g=V_{z_0}^* f$,
+\begin{equation}\label{eq:theta}
+ \Theta=\E_{z\in H}|\langle V_z f,g\rangle|^2\ge\theta\rho.
+\end{equation}
+Indeed the absolute inner products correspond to the coefficients of
+$\Delta_{h+h_0} f$ at $\xi+\xi_0$, and $|g|\le1$.
+
+Write $z=(h_z,\xi_z)$ and $\chi_z(r)=\xi_z(h_r)\overline{\xi_r(h_z)}$.
+The radical $R_0$ consists of the $z\in H$ for which this character of
+$H$ is trivial. We prove
+\begin{equation}\label{eq:rad}
+ [H:R_0]\le\Theta^{-2}.
+\end{equation}
+For $c:H\to\C$ set $\mathcal T c(r)=\E_z c(z)\chi_z(r)$. Expanding
+the square, writing $z=t+v$ and averaging $\chi_v$ over $r$ gives
+\[
+ \E_r|\mathcal T c(r)|^2
+ =\E_v\1_{R_0}(v)\operatorname{Re}\E_t c(t+v)\overline{c(t)}
+ \le \frac{|R_0|}{|H|}\E_t |c(t)|^2
+\]
+by Cauchy--Schwarz and translation invariance. To retain this second
+moment, let $u_z=V_z f$, $a_z=\langle u_z,g\rangle$,
+$B_0=\E_z\overline{a_z}u_z$ and $b_r=\langle B_0,u_r\rangle$.
+Since $\langle B_0,g\rangle=\Theta$ and
+$\|B_0\|_2^2=\E_r a_r b_r$, two applications of Cauchy--Schwarz give
+\[
+ \Theta^4\le\|B_0\|_2^4\le\Theta\,\E_r|b_r|^2 .
+\]
+In $b_r=\E_{x,z}\overline{a_z}u_z(x)\overline{u_r(x)}$ put
+$y=x+h_r+h_z$ for each fixed $r,z$. Then
+\begin{align*}
+ b_r&=\E_y f(y-h_r)\xi_r(y-h_r)\,\mathcal T c_y(r),\\
+ c_y(z)&=\overline{a_z f(y-h_z)\xi_z(y-h_z)} .
+\end{align*}
+Indeed the remaining phase is
+$\xi_z(h_r)\overline{\xi_r(h_z)}$, which is precisely $\chi_z(r)$.
+The outside factor has modulus at most one, and $|c_y(z)|\le|a_z|$.
+Consequently
+\[
+ \E_r|b_r|^2\le\E_{y,r}|\mathcal T c_y(r)|^2
+       \le \frac{|R_0|}{|H|}\Theta .
+\]
+Cancelling $\Theta^2>0$ proves~\eqref{eq:rad}.
+Combining with~\eqref{eq:popular} gives
+$[G:\pi R_0]\le\rho^{-1}(\theta\rho)^{-2}$, since
+$[\pi H:\pi R_0]\le[H:R_0]$.
+\subsection{Finding a direct factor and integrating the phase}
+We need the following elementary version of the complement step.
+
+\begin{lem}\label{lem:factor}
+Whenever $2^m G=0$ and $U\le G$, there is a direct summand $K_0$ of $G$
+contained in $U$ with $[G:K_0]\le [G:U]^m$.
+\end{lem}
+\begin{proof}
+Induct on $[G:U]$. For $U=G$ take $K_0=G$. Otherwise there is a
+nonzero homomorphism $\lambda:G\to\Z/2\Z$ vanishing on $U$, by the
+cyclic decomposition of $G/U$. Among the generators of a cyclic decomposition
+of $G$ detected by $\lambda$, choose one of smallest order $2^j$. Define a
+map to $\Z/2^j\Z$ sending every detected generator to $1$ and the others
+to zero. This is well defined by minimality, is split by the chosen generator,
+and reduces to $\lambda$ modulo two. Its kernel $L$ is a direct summand
+of index $2^j\le2^m$. As $L+U\subseteq\ker\lambda$,
+$[L:L\cap U]=[G:U]/[G:L+U]\le[G:U]/2$.
+Apply induction in $L$ and multiply indices. A direct summand of $L$
+is a direct summand of $G$.
+\end{proof}
+
+Apply the lemma to $U=\pi R_0$ and put $K_0=K'$.
+For each $h\in K'$ choose \emph{any} lift $\sigma(h)=(h,\xi_h')\in R_0$.
+For $h,t\in K'$, set $e(C(h,t))=\xi_h'(t)$. A vertical element of $R_0$
+is trivial on $K'$ by pairing with a lift of each $t$. This proves
+independence from the lift and additivity in $h$. Symmetry follows from
+the definition of the radical. No homomorphic section is required.
+
+For fixed $h$, $a+\sigma(h)$ is uniform on $H$ if $a$ is. Averaging over
+$h$ and choosing $a$ with at least the mean, then replacing $g$ by
+$g'=V_a^*g$, gives
+\[
+  \E_{h\in K'}\abs{\langle V_{\sigma(h)}f,g'\rangle}^2\ge\Theta .
+\]
+Write $x=u+t$ with $u$ uniform on $G$ and $t$ uniform on $K'$ independent.
+Apply convexity of the squared modulus to the average in $u$.
+The factor $\overline{\xi_h'(u)}$ is constant in $t$ and disappears.
+For some single $u$ we have
+\begin{equation}\label{eq:coset}
+ \E_{h\in K'}\abs{\E_{t\in K'} f(u+t+h)\overline{g'(u+t)}
+                          e(-C(h,t))}^2\ge\Theta .
+\end{equation}
+By Lemma~\ref{lem:primitive} choose $Q_0(0)=0$ on $K'$ with polar form
+$C$. Put $F(t)=f(u+t)e(-Q_0(t))$ and $L(t)=g'(u+t)e(-Q_0(t))$.
+The inner expression in~\eqref{eq:coset} equals
+$\E_t F(t+h)\overline{L(t)}$ up to a phase depending only on $h$.
+Equation~\eqref{eq:parseval} provides a Fourier coefficient of $F$ of
+modulus at least $\sqrt\Theta$.
+
+Absorb this character into $Q_0$ and extend the resulting phase by
+composing with $x\mapsto p(x-u)$, where $p:G\to K'$ is the retraction.
+This is a global quadratic. To restrict to $u+K'$, multiply it by the
+indicator of the coset, the average of all quotient characters at $x-u$.
+The resulting correlation on $G$ has modulus at least
+$\sqrt\Theta/[G:K']$. One character in the average attains at least this
+modulus, and only adds an affine term. Since $\sqrt\Theta\ge\theta\rho$
+and $[G:K']\le(\rho^{-1}(\theta\rho)^{-2})^m$, this finishes the proof of
+Theorem~\ref{thm:inverse}. \hfill$\square$

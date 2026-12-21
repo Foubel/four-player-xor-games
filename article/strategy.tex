@@ -1,0 +1,115 @@
+\section{From asymmetric local forms to binary answers}\label{sec:strategy}
+For an endomorphism $U$ write $\omega_U(a,b)=\omega(a,Ub)$. Set
+\[
+ \omega_1=\omega_T-\omega,\qquad
+ \omega_2=\omega_T-\omega_{T^2},\qquad
+ \omega_3=-\omega_T,\qquad \omega_4=\omega.
+\]
+All four forms are alternating. In particular
+$\omega(x,T^2x)=\omega(Tx,Tx)=0$. Expansion using self-adjointness gives
+\begin{equation}\label{eq:isotropic}
+ \sum_i\omega_i(P_iv,P_iw)=0 \qquad(v,w\in A^2).
+\end{equation}
+The pure blocks have operators $(T-I)-T+I$ and $(T-T^2)-T+T^2$.
+The two cross blocks cancel between positions three and four.
+
+\begin{lem}\label{lem:primitive}
+On a finite abelian group, each alternating form $C$ equals $b-b\tr$ for
+some biadditive $b$. Each symmetric form $C$ equals $\partial^2 Q$ with
+$Q(0)=0$.
+\end{lem}
+\begin{proof}
+Use a decomposition into cyclic groups with generators $a_j$ of orders
+$m_j$. For an alternating form take the strictly upper triangular part
+of its matrix. Each entry is killed by the two relevant orders, so this
+defines a form. For a symmetric form, choose $\lambda_j\in\T$ with
+$m_j\lambda_j=-\binom{m_j}{2}C(a_j,a_j)$ and put
+\[
+ Q\Big(\sum_j n_j a_j\Big)=
+ \sum_j\Big(n_j\lambda_j+\binom{n_j}{2}C(a_j,a_j)\Big)
+ +\sum_{j<k}n_jn_k C(a_j,a_k).
+\]
+Replacing $n_j$ by $n_j+m_j$ changes the value by zero in $\T$.
+Polarization gives $C$.
+\end{proof}
+
+Choose local forms $b_i-b_i\tr=\omega_i$ and put
+$b(v,w)=\sum_i b_i(P_i v,P_i w)$. By~\eqref{eq:isotropic}, $b$ is
+symmetric. Choose $Q(0)=0$, $\partial^2 Q=-b$, and put $\rho=e(Q)$.
+The sign in this choice gives
+\begin{equation}\label{eq:cocycle}
+ \rho(v)\rho(w)= e(b(v,w))\rho(v+w).
+\end{equation}
+Since $2Q(v)+b(v,v)$ is additive, it is
+$\lambda_1(x)+\lambda_2(y)$ for additive $\lambda_i:A\to\T$.
+Set $\lambda_3=\lambda_4=0$. Fix any local choices
+\[
+ \alpha_i(u)^2=e\big(b_i(u,u)-\lambda_i(u)\big),\qquad
+ s(v)=\rho(v)\prod_i\alpha_i(P_i v).
+\]
+Each $\alpha_i$ is unimodular and $s(v)^2=1$ pointwise. Products of
+arbitrary local contractions absorb these four factors without changing
+their allowed norms. In this construction the phases can all be chosen
+with a bounded common denominator, using the bounded orders in $A^2$.
+The matrices and the coefficients of the polynomial and bilinear forms
+require $O(d^2)$ bits. A fixed rule for taking square roots suffices.
+
+\subsection{A perfect strategy with zero correlation away from the support}
+On $\C[A]$ define $R_i(u)\ket a=e(b_i(u,a))\ket{a+u}$.
+These are unitaries satisfying
+$R_i(u)R_i(t)=e(b_i(u,t))R_i(u+t)$. Write $Pv=(P_i v)_{i=1}^4$ and
+$H=P(A^2)$. The vector
+\[
+ \psi=|A|^{-1}\sum_{v\in A^2}\overline{\rho(v)}\,\ket{Pv}
+\]
+has norm one, since $P$ is injective. For a promised tuple $Pw$, the
+tensor product of the $R_i(P_iw)$ sends $\psi$ to $\rho(w)\psi$.
+Indeed the coefficient at $P(w+v)$, prior to normalization, is
+$\overline{\rho(v)}e(b(w,v))=\rho(w)\overline{\rho(w+v)}$
+by~\eqref{eq:cocycle}. With $V_i(u)=\alpha_i(u)R_i(u)$ the eigenvalue
+is $s(w)$.
+
+Give each player one further qubit and share
+$(\ket{0000}+\ket{1111})\otimes\psi/\sqrt2$. Player $i$ measures
+\[
+  M_i(u)=\begin{pmatrix}0&V_i(u)\\V_i(u)^*&0\end{pmatrix}.
+\]
+It is Hermitian and squares to the identity. The two branches are exchanged
+with eigenvalues $s(w)$ and $\overline{s(w)}=s(w)$. For any $z\notin H$
+the shifted supports $H+z$ and $H-z$ are both disjoint from $H$.
+Consequently the expectation of the product is zero. In detail the
+projectors for reply $a_i$ are $(I+a_iM_i)/2$. Summing their tensor
+products over all replies gives the identity, and weighting by the product
+of the replies gives $\bigotimes_i M_i$. Thus on the promise the product
+is correct with certainty, and off the promise it is a fair sign.
+
+\subsection{The quadratic obstruction}
+\begin{lem}\label{lem:quadratic}
+For all quadratic $Q_i:A\to\T$,
+\begin{equation}\label{eq:quad}
+ \abs{\E_v e\Big(Q(v)+\sum_i Q_i(P_i v)\Big)}<2^{-d/384}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $B_i=\partial^2 Q_i$ and $c_i=b_i-B_i$.
+The polar form of the phase in~\eqref{eq:quad} is $-C$, where
+$C(v,w)=\sum_i c_i(P_iv,P_iw)$. The two cross restrictions are
+\begin{align*}
+ C((x,0),(0,y))&=c_3(x,y)+c_4(x,Ty),\\
+ C((0,x),(y,0))&=c_3(x,y)+c_4(Tx,y).
+\end{align*}
+Their difference is $\mathcal D_{c_4}(x,y)$. Even though $C$ is symmetric,
+the two displayed blocks are transposes, and their values at the same
+ordered arguments can differ. The image of the difference has size at
+most $|\im C|^2$. Since $c_4-c_4\tr=\omega$, Proposition~\ref{prop:ob}
+implies $\ell(C)>d/192$.
+
+If $F$ has polar form $C'$, then
+\[
+ \abs{\E_x e(F(x))}^2
+  =\E_h e(F(h)-F(0))\E_x e(C'(h,x))
+  \ \le\ \Pr_h[C'(h,\cdot)=0]=2^{-\ell(C')}.
+\]
+The inner mean vanishes for nontrivial characters. Taking the square
+root with $C'=-C$ gives~\eqref{eq:quad}.
+\end{proof}

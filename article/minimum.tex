@@ -1,0 +1,117 @@
+\section{Why three players cannot suffice}\label{sec:minimum}
+The three-player bound follows from two earlier results. On the finite
+support, Bene Watts and Helton \cite[Definition~2.4 and Theorem~2.7]{WH}
+give a perfect MERP strategy on a GHZ state when the commuting value is
+one. Such a strategy is a Schmidt strategy. Bannink et al.\
+\cite[Theorem~1.2 and the paragraph following it]{BB} therefore give
+classical winning probability at least $\omega(\mathrm{UAG}_{3,2})=3/4$,
+hence bias at least $2(3/4)-1=1/2$. The separate estimate in
+\cite[Theorem~2.8]{WH} is weaker. We give a direct argument here to
+make the steps used in the formalization explicit.
+
+\begin{thm}\label{thm:min}
+Every finite three-player XOR game of commuting-operator value one has
+a factorization of its target into three local phases and has classical
+bias at least $1/2$. Under the same hypothesis the classical bias is one for one or two players.
+\end{thm}
+
+Write $E$ for the finite set of positive-mass clauses, $a_i:E\to X_i$
+for the questions, and $s_e$ for the target. For a finite set $Y$, denote
+by $\mathcal F(Y)$ its free group with letters $[y]$. Choose $e_0\in E$
+and let $F=\mathcal F(E)$. Use the maps
+\[
+ p_i:F\longrightarrow\mathcal F(X_i),\qquad
+ p_i([e])=[a_i(e)][a_i(e_0)]^{-1},\qquad K_i=\ker p_i.
+\]
+Let $\chi:F\to\{\pm1\}$ send $[e]$ to $s_e/s_{e_0}$.
+
+\paragraph{The operator implication.}
+For a commuting strategy write $U_e$ for the product of the three local
+Hermitian involutions. On a unit vector $\psi$ the squared residual
+$\|U_e\psi-s_e\psi\|^2$ is four times the conditional loss. For supremal
+value one a sequence of strategies therefore has all residuals tending
+to zero, since there are finitely many clauses of positive mass. With
+$[e]$ represented by $U_e U_{e_0}^{-1}$, every fixed word acts on $\psi$
+within $o(1)$ of its scalar $\chi$ by telescoping the errors, including
+inverse letters. Cross-player commutation makes the product the identity
+on $\cap_i K_i$. Hence $\chi$ kills this intersection. This reasoning
+also applies with four players.
+
+The projective convention entails no loss for binary measurements. A
+Hermitian contraction $A$ can be dilated on a private two-dimensional
+ancilla to the involution with diagonal blocks $A,-A$ and both off-diagonal
+blocks $(I-A^2)^{1/2}$. Functions of commuting self-adjoint operators
+commute across parties. With all ancillas initially in their first basis
+state, compression of a product with one operator per player preserves
+its expectation. A mixed state may be purified.
+
+\paragraph{The group calculation.}
+Join two clauses $e,f$ when $a_i(e)=a_i(f)$ for some common player $i$.
+Each question, tagged by its player, belongs to just one connected component.
+Restrict $E$ and $F$ to a component and choose its own base clause.
+Then $K_1K_2K_3=F$, since the base letter is trivial in the quotient and
+adjacent letters become equal there. We prove
+\begin{equation}\label{eq:kernels}
+  \bigcap_{i=1}^3(K_i F')=(K_1\cap K_2\cap K_3)F',\qquad F'=[F,F].
+\end{equation}
+
+For any two of the kernels let $J=K_i K_j$. If $N\lhd F$ and $JN=F$,
+choose a representative in $N$ of each element of $F/J$, choosing one
+for the identity. Mapping each free letter to the chosen representative
+of its coset defines an endomorphism $u$ with image in $N$ and
+$x u(x)^{-1}\in J$. It kills $J$ because the assignment is constant on
+each $a_i$-fiber and each $a_j$-fiber, with the base letter sent to one.
+Indeed either constancy condition gives a factorization through the
+corresponding $p_i$ or $p_j$. This splitting property holds also for
+$J=F$.
+
+To see the consequence, use normal subgroups $K,L,M$ with $KLM=F$,
+assuming the splitting property for $KM$ and $KL$. Let $u$ kill $KM$
+and take values in $L$, and let $v$ kill $KL$ and take values in $M$,
+as just constructed. Then
+\begin{equation}\label{eq:keygroup}
+ F'\cap KL\cap KM\ \subseteq\ K[L,M].
+\end{equation}
+In $F/(K[L,M])$ the images of $L,M$ commute and generate the quotient.
+The image of $xv(x)^{-1}u(x)^{-1}$ lies in both images, hence is central.
+It defines a homomorphism of $x$ because the images of $u$ and $v$
+commute elementwise and the error is central. This homomorphism kills
+$F'$. On $KL\cap KM$, both $u$ and $v$ are trivial. This proves
+\eqref{eq:keygroup}.
+
+If $y\in L\cap M$ also lies in $KF'$, write $y=kw$ with $k\in K$
+and $w\in F'$. Now $w\in KL\cap KM$. By~\eqref{eq:keygroup},
+$y=k'c$ with $c\in[L,M]\subseteq L\cap M$. Thus $k'\in K\cap L\cap M$.
+Starting with a word on the left of~\eqref{eq:kernels}, first adjust it
+modulo $F'$ into $K_1$. Apply this argument with
+$(K,L,M)=(K_2,K_1,F)$ and then with $(K_3,K_1,K_2)$.
+This establishes the forward inclusion. The reverse one is immediate.
+
+\paragraph{Phases and rounding.}
+The sign character kills $F'$ as well as $\cap_i K_i$, so by
+\eqref{eq:kernels} it factors through the image of $F$ in
+$\prod_i (F/K_i)_{\rm ab}$. Identify the signs with $\{0,1/2\}$ in $\T$.
+Extend the resulting character to the ambient abelian group by divisibility
+of $\T$. For finitely generated groups, one may adjoin generators one at a
+time and take a root at the first positive multiple already specified.
+The extension is a sum of three local characters. The image of each
+clause letter in each factor depends only on the corresponding question.
+Absorb $s_{e_0}$ into one factor and glue the components to obtain
+$s_e=e(\sum_i u_i(a_i(e)))$.
+
+Scale arbitrary real lifts of the three arguments by four. Round the
+first two down to integers and the third to the greatest integer strictly
+below it. Their fractional remainders sum to one or two, since the total
+is integral. Reduce the rounded integers modulo four and add a uniform
+triple of shifts with sum zero. Use the sign function
+$r(0)=r(3)=1$, $r(1)=r(2)=-1$. The four entries
+$\sum_{x,y}r(x)r(y)r(t-x-y)$ for $t=0,1,2,3$ are $-8,-8,8,8$.
+Thus for a positive target the product has mean $1/2$, and for a negative
+one mean $-1/2$. Some deterministic shifts give bias at least $1/2$.
+For fewer players pad with identity observables and absorb the dummy
+players' constant phases into the first factor. In two factors with
+product a sign, the two phase arguments are opposites modulo $1/2$.
+Choosing representatives in $[0,1/2)$ for the first and $(-1/2,0]$
+for the second makes their representative sum zero. The remaining
+half-turns give exact local signs, also covering the one-player case.
+This proves Theorem~\ref{thm:min}. \hfill$\square$

@@ -1,0 +1,20 @@
+Perfect four-player XOR games with exponentially small classical bias
+Contributed by Fouad Belhia
+See AI.md for the role of OpenAI Codex (GPT-6.3 Astra) and the Lake configuration advice from Anthropic Claude.
+
+The original code, scripts and associated repository documentation are offered under the Apache License, Version 2.0, to the extent of rights held. The article has separate terms in article/LICENSE.txt.
+
+PFR/ contains the imported portion of the PFR project, including torsion_PFR.
+https://github.com/teorth/pfr/tree/ebe2d96230b1abb190f74592aace441a0f10fe09
+See PFR/CITATION.cff, PFR/LICENSE and PFR/SHA256SUMS.
+
+AddCombi/ contains the imported portion of AddCombi by Y. Dillies, B. Mehta and the AddCombi contributors, including BSG_self'.
+https://github.com/leanprover-community/add-combi/tree/e6fb8d30cd318865f82227d711885831c1f0f578
+See AddCombi/LICENSE and AddCombi/SHA256SUMS.
+
+Both subsets retain their source notices and Apache 2.0 licenses.
+Checksums are relative to the repository root.
+
+External dependencies include Lean v4.35.0 and Mathlib at
+https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+The full set of package revisions is in lake-manifest.json. These projects retain their own licenses and credits.

@@ -1,0 +1,156 @@
+\section{A mixed-order obstruction}\label{sec:ob}
+We will use the following form of approximate noncommutation. It concerns
+all homomorphisms of the underlying additive groups.
+
+\begin{prop}\label{prop:ob}
+For every positive even $d$ there are $A,T$ as in
+Theorem~\ref{thm:main} and a perfect alternating form
+$\omega:A^2\to\T$ such that $T$ and $T-I$ are invertible,
+$\omega(x,Ty)=\omega(Tx,y)$ and $\omega(x,Tx)=0$. Whenever $B$ is
+biadditive and $B-B\tr=\omega$, the form
+\begin{equation}\label{eq:defect}
+ \mathcal D_B(x,y)=B(x,Ty)-B(Tx,y)
+ \quad\text{satisfies}\quad \ell(\mathcal D_B)>d/96 .
+\end{equation}
+Equivalently, if $D+D^*=I$ for the adjoint with respect to $\omega$,
+then $\ell(TD-DT)>d/96$.
+\end{prop}
+
+\subsection{Three simultaneous rank tests}
+\begin{lem}\label{lem:count}
+Let $k$ be a finite field and $d>0$. There are three $d\times d$ matrices
+over $k$ such that for every $Y$ satisfying
+$\rk(Y-aI)\ge d/2$ for all $a\in k$, at least one of the three matrices
+$X$ satisfies $\rk(YX-XY)>d/16$.
+\end{lem}
+\begin{proof}
+Put $V=k^d$. We first bound the dimension of the centralizer of $Y$ by
+$d^2/2$. Here is a proof over the ground field. If a subspace of
+intertwiners $F\le\{f\in\End(V):fY=Yf\}$ vanishes on a subspace $W$, then
+\[
+  2\dim F\le d\cdot\dim(V/W).
+\]
+Induct on the codimension of $W$. If $v,Yv$ are independent modulo $W$,
+the kernel of evaluation at $v$ also vanishes on $Yv$. The kernel thus
+gains two dimensions of vanishing, and the evaluation costs at most $d$
+dimensions. This gives the induction step. Otherwise take $W$ to be the
+common kernel of $F$, enlarging it if necessary. This enlargement preserves
+the absence of an independent pair. It is $Y$-invariant. The induced map
+on $V/W$ preserves every line and hence is scalar, say $aI$ (the zero
+quotient is immediate). Indeed comparison on a pair of independent vectors
+and their sum equates their scalars. Each $f$ factors through $V/W$ into
+$\ker(Y-aI)$, proving the bound. Taking $W=0$ gives the claim.
+
+Set $r=\lfloor d/16\rfloor$ and $q=|k|$. At most $q^{2dr}$ matrices have
+rank at most $r$, by factoring them through $k^r$. Every nonempty fiber of
+$X\mapsto YX-XY$ has at most $q^{d^2/2}$ elements. For a fixed admissible
+$Y$ the probability of failure with three independent uniform matrices
+is at most $q^{3(2dr-d^2/2)}$. Even after summing over at most $q^{d^2}$
+choices of $Y$, this is at most $q^{-d^2/8}<1$.
+\end{proof}
+
+Use the integral matrix
+$J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$
+with blocks of size $d/2$. Write $\bar X$ for reduction modulo two and
+$S=\bar J$. Label four layers by $0,1,2,3$, separately from the four
+players. Use $M_{ii}=0$ and $M_{0j}=I$ for $j>0$. Put the three matrices
+from Lemma~\ref{lem:count} over $\F_2$, lifted entrywise to $0,1$, on
+edges $12,13,23$. On reverse edges take
+\[
+ M_{ji}=-J M_{ij}\tr J,\qquad M_{ji}\tr J=J M_{ij}.
+\]
+The following consequence will be useful. If $C_i\in\F_2^{d\times d}$
+satisfy $C_i-C_i\tr=S$ and
+\begin{equation}\label{eq:edges}
+ \rk(C_i\bar M_{ij}-\bar M_{ji}\tr C_j)\le r'\qquad(i\ne j),
+\end{equation}
+then $d<48r'$. Indeed the identity edges give $\rk(C_i-C_0)\le r'$.
+Put $Y=SC_0$. For $H=Y-aI$ the identity
+$SH-(SH)\tr=S$ gives $2\rk H\ge d$. On every remaining edge the rank of
+$[Y,\bar M_{ij}]$ is at most $3r'$, by multiplying~\eqref{eq:edges} by
+$S$, using $S^2=I$, and replacing both end coefficients by $C_0$.
+Lemma~\ref{lem:count} proves the assertion.
+
+\subsection{Unequal cyclic orders and the rotation}
+Set $e_i=4+2i$, $s_{ij}=3+i-j$ and
+\[
+ R=\bigoplus_{i=0}^3(\Z/2^{e_i}\Z)^d,\qquad A=R\oplus R,\qquad
+ (Ux)_i=\sum_j 2^{s_{ij}} M_{ij}x_j .
+\]
+Thus $|A|=2^{2d(4+6+8+10)}$ and a generator in the last layer has
+order $1024$. All $s_{ij}\ge0$. Since $s_{ij}+e_j-e_i=3-i+j\ge0$,
+the formula for $U$ is well defined. A length-four path from $j$ to
+$i$ has a factor $2^{12+i-j}$, and $12+i-j\ge e_i$. Hence $U^4=0$.
+Define
+\begin{align*}
+ Z(x,x')&=(-x',x-x'), & V(x,x')&=(Ux,Ux'), & T&=Z+V,\\
+ w(x,y)&=\sum_i 2^{-e_i} x_i\tr J y_i \pmod1, &
+ \omega((x,x'),(y,y'))&=w(x,y)-w(x',y').
+\end{align*}
+The form $w$ is perfect since $J$ is unimodular, as is $\omega$.
+The coefficient $2^{s_{ij}-e_i}=2^{-1-i-j}$ is symmetric in $i,j$.
+The adjoint relation for the matrices shows that $U$ is self-adjoint for
+$w$. The diagonal blocks vanish, so the off-diagonal terms cancel in
+pairs in $w(x,Ux)$. Direct substitution gives the analogous two assertions
+for $Z$ and $\omega$, and therefore for $T$. Checking the diagonal
+separately avoids division by two.
+
+We have $Z^2+Z+I=0$, so $Z^3=I$. Also $(Z-I)(Z+2I)=-3I$,
+and multiplication by three is invertible on $A$. Since $V$ commutes
+with $Z$ and is nilpotent, both $T$ and $T-I$ are invertible by a finite
+geometric series. This proves pair bijectivity in~\eqref{eq:questions}.
+An additional exact check is
+\begin{equation}\label{eq:4096}
+ T^{4096}=Z .
+\end{equation}
+Indeed only powers $V^k$ for $0\le k\le3$ can survive. For $k=1,2,3$
+the binomial coefficients have $2$-adic valuations $12,11,12$,
+respectively, so they annihilate $A$. Finally $4096\equiv1\bmod 3$.
+
+\subsection{A contraction which removes the rotation}
+For a generator $r_{ia}$ of the $a$th cyclic coordinate in layer $i$
+write $g_{ia}=(r_{ia},0)$ and $h_{ia}=(0,r_{ia})$. For pairs of elements of
+$A$ define
+\[
+ B^\natural((u,v),(x,y))=B(u,y)+B(v,x)+B(v,y),\qquad
+ p_{ia}=(g_{ia},h_{ia}).
+\]
+This construction commutes with transposition. Its row at $(u,v)$ is
+determined by the two rows $B(u,\cdot),B(v,\cdot)$, so
+$\ell(B^\natural)\le2\ell(B)$. For $\sigma(u,v)=(v,-u-v)$ we have
+\[
+ B^\natural(p,\sigma q)=B^\natural(\sigma p,q).
+\]
+Both sides on $p=(u,v),q=(x,y)$ equal $-B(u,x)-B(u,y)-B(v,x)$.
+On the generator pair $p_{ia}$, applying $Z$ to both entries acts by
+$\sigma$. This is an identity of biadditive forms and uses no extra
+linearity of $B$.
+
+Identify $\F_2$ with $\T[2]$ by $\iota(1)=1/2$. Define binary matrices
+$C_i$ by
+\[
+ \iota((C_i)_{ab})=2^{e_i-1} B^\natural(p_{ia},p_{ib}).
+\]
+The right hand side is killed by two. With $B-B\tr=\omega$, the skew
+part is determined by $2^{e_i-1}(-J_{ab}/2^{e_i})$, giving
+$C_i-C_i\tr=S$. Write $D_0=\mathcal D_B$. The crucial identity is
+\begin{equation}\label{eq:isolate}
+ 2^{i+j}D_0^\natural(p_{ia},p_{jb})
+  =\iota\big((C_i\bar M_{ij}-\bar M_{ji}\tr C_j)_{ab}\big).
+\end{equation}
+To see this, expand $T$ in both slots. The terms from $Z$ cancel as
+just shown. In the first sum, for an intermediate layer $k$, the coefficient
+has power $i+j+s_{kj}=3+i+k$ of two. The form value is killed by
+$2^{\min(e_i,e_k)}$. The difference of exponents is $|i-k|-1$,
+so only $k=i$ contributes, with exponent $e_i-1$. The second sum works
+with $j$ in place of $i$, and gives the transposed block with the minus sign.
+
+For fixed $i,j$, each binary sum of rows of the right side is obtained by
+evaluating the left side with the corresponding sum of first arguments.
+The map $\iota$ is injective. The number of distinct rows in the binary
+row span is therefore at most $|\im D_0|^2$. Apply~\eqref{eq:edges}
+with $r'=2\ell(D_0)$ to get $d<96\ell(D_0)$.
+Finally perfection identifies every $B$ uniquely with $B(x,y)=\omega(Dx,y)$.
+Its skew part is $\omega$ precisely for $D+D^*=I$, and the defect becomes
+$\omega((TD-DT)x,y)$. This proves Proposition~\ref{prop:ob}.
+\hfill$\square$

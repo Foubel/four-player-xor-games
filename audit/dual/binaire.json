@@ -1,0 +1,26 @@
+{
+  "blocs_de_dimension_2": {
+    "supports_par_dimension": {
+      "8": 1,
+      "7": 189,
+      "6": 4248,
+      "5": 9072,
+      "4": 432
+    },
+    "familles_c_non_nulles": {}
+  },
+  "apres_normalisation": {
+    "2": {
+      "S_alternees": 2,
+      "T_admissibles_et_scindes": 0
+    },
+    "4": {
+      "S_alternees": 64,
+      "T_admissibles_et_scindes": 12
+    },
+    "6": {
+      "S_alternees": 32768,
+      "T_admissibles_et_scindes": 5760
+    }
+  }
+}

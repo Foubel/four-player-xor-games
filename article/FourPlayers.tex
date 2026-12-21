@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,enumitem}
+\usepackage[a4paper,top=27mm,bottom=28mm,left=29mm,right=29mm,headheight=14pt]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18374A}
+\definecolor{link}{HTML}{12556A}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdfauthor={Fouad Belhia},pdfsubject={Four-player XOR games and communication complexity},pdfkeywords={XOR games, quantum entanglement, communication complexity, additive combinatorics, Lean 4},pdftitle={Perfect four-player XOR games with exponentially small classical bias}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Perfect four-player XOR games}
+\fancyhead[R]{\small\color{ink}Preprint}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\setlist{itemsep=1pt,topsep=4pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\alg}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\spanof}{span}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\hex}[1]{\href{https://hexagonmath.org/#1}{Hexagon \nolinkurl{#1}}}
+\newcommand{\qs}{\mathsf q}
+\newcommand{\abs}[1]{\left|#1\right|}
+\allowdisplaybreaks[2]
+\emergencystretch=1.6em
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink} Perfect four-player XOR games with\\[3pt]
+exponentially small classical bias\par}
+\vspace{11pt}
+{\normalsize Contributed by Fouad Belhia\par}
+\vspace{4pt}
+{\small December 2026\quad$\cdot$\quad AI-generated manuscript (see Section~\ref{sec:scope})\par}
+\end{center}
+\begin{abstract}
+We construct a sequence of four-player XOR games with perfect finite-dimensional
+quantum strategies and classical bias exponentially small in the bit length
+of each question. Every pair of questions is independent and uniform, and
+determines the entire tuple. Four is the smallest possible number of players.
+The construction uses four distinct cyclic orders in an abelian group of
+exponent $1024$. A contraction of two coordinates cancels an order-three
+operator. A small commutator would force a binary matrix at rank distance
+at least $d/2$ from every scalar to commute with three prescribed matrices
+up to errors of rank at most $d/16$. We rule this out by counting.
+This bounds all local quadratic phases simultaneously. A polynomial inverse
+theorem for $U^3$ then controls arbitrary complex local tests. The resulting
+total Boolean function has linear randomized communication complexity and
+an entanglement-assisted protocol using three classical bits at error
+$1/3$, or six bits at error $1/4$. We also prove a limitation for complete binary linear
+supports with surjective pair projections.
+\end{abstract}
+
+\section{The four-player threshold}\label{sec:intro}
+
+A referee samples a tuple of questions, sends one question privately to each
+player and specifies a target sign as a function of the tuple. A strategy wins
+when the product of the replies in $\{\pm1\}$ equals this sign. Its bias is the
+expected product of the sign and the replies, or twice its winning probability
+minus one. Write $\beta_{\cl}$ for the largest classical bias and $\beta^*$ for
+the supremal bias with a shared finite-dimensional quantum state and local
+measurements. Players do not communicate during the game. Shared randomness
+leaves $\beta_{\cl}$ unchanged by convexity.
+
+Bannink, Bri\"et, Buhrman, Labib and Lee asked whether a fixed number $t$
+of players can have $\beta^*=1$ and $\beta_{\cl}\to0$ \cite[Question~1.1, STACS Question~1]{BB}.
+Bri\"et and Vidick had earlier asked for a large additive gap
+\cite[\S5]{BV}. A six-player construction of Barez \cite[Theorem~1.1]{Bare}
+gives an exponential separation. The earlier parity game of Brassard,
+Broadbent and Tapp \cite[Theorems~1--2]{BBT} has perfect quantum play
+and classical bias $2^{1-\lceil t/2\rceil}$ on uniform promised inputs,
+which tends to zero as the number of players grows. We determine the
+sharp threshold for fixed $t$. We are not aware of an earlier four-player
+construction with perfect quantum bias and vanishing classical bias.
+
+\begin{thm}\label{thm:main}
+There is an absolute $c>0$ such that for every positive even integer $d$
+there are a finite abelian group $A$ of order $2^{56d}$ and exponent $1024$,
+an endomorphism $T$ of $A$ and a function $s:A^2\to\{\pm1\}$ with the
+following properties. For $v=(x,y)$ uniform in $A^2$ the questions are
+\begin{equation}\label{eq:questions}
+  P_1v=x,\qquad P_2v=y,\qquad P_3v=x+y,\qquad P_4v=x+Ty .
+\end{equation}
+Every pair $(P_i,P_j)$ with $i\ne j$ is bijective. A shared pure state of
+local dimension $2|A|$ and binary observables realize correlation $s(v)$
+at every promised question tuple and zero at every other tuple. For all
+$f_i:A\to\C$ with $|f_i|\le1$,
+\begin{equation}\label{eq:bias}
+  \abs{\E_{v\in A^2}s(v)\prod_{i=1}^4 f_i(P_i v)}\le 2^{-cd}.
+\end{equation}
+\end{thm}
+
+The bound includes deterministic classical strategies. The sign is a function of the questions because the first two recover $v$.
+Assign any value outside the support, with probability zero there.
+Taking $d=2(n+1)$ gives a single sequence with $\beta^*=1$ and
+$\beta_{\cl}\to0$. Perfection is attained on every input of positive
+probability. Theorem~\ref{thm:min}
+below gives $\beta_{\cl}\ge1/2$ at three players even for commuting-operator
+value one. A constant question with a fixed answer pads a game to any larger
+number of players. This determines all fixed $t$ in the perfect-bias question.
+The argument gives no classification for the variant in which the
+quantum bias need only exceed a fixed positive constant below one.
+
+\begin{cor}\label{cor:comm}
+In the number-in-hand model with a designated player giving the output,
+the promise function in~\eqref{eq:questions} has an exact three-bit protocol
+with prior entanglement. Extend the function by $+1$ off the promise. The
+total function admits a three-bit entanglement-assisted protocol with
+worst-case error $1/3$. With six bits the error drops to $1/4$ and the
+answer on the promise is exact. Both functions have classical randomized communication
+complexity $\Theta(d)$ at error $1/3$.
+\end{cor}
+
+\paragraph{How the construction works.}
+A quadratic phase on $A^2$ can be implemented by simultaneous local
+translations when its polar form splits into local bilinear forms. These
+forms may be asymmetric. The obstruction is to making all the local forms
+\emph{symmetric} at small cost in rank. Asymmetry is precisely the freedom
+provided by the order of multiplication of the local translation operators.
+The symmetric alternative would let scalar quadratic functions simulate them.
+
+We exploit the difference using four orders $16,64,256,1024$. Each order
+carries two copies of a $d$-dimensional module. An order-three rotation
+gives bijective question pairs. A weighted sum of three matrix entries removes
+the rotation from a commutation equation. Multiplication by a suitable power
+of two then isolates one binary coefficient on each end of an edge joining
+two orders. Three identity edges tie these coefficients together. Three
+more edges enforce incompatible requirements on this common coefficient.
+All estimates hold against local functions chosen after the game is fixed.
+Only the choice of three binary matrices is probabilistic.
+
+\paragraph{Relation to earlier work.}
+The passage from quadratic tests to arbitrary tests follows the conditional
+correlation argument of Barez \cite[Lemmas~6.1--6.2 and \S7]{Bare}.
+His six-player game uses a graph state and qubit Pauli measurements.
+The use of a rank obstruction to quadratic responses and the strategy
+of excluding low-rank approximate commutation by counting also have a
+direct precedent in \cite[Lemmas~4.4 and 5.1]{Bare}. His proof selects
+one irreducible matrix and tests two low-rank conditions. Here a single
+endomorphism on unequal cyclic orders encodes three independent matrix
+tests. For the analytic step,
+each of the other players supplies a separate differencing direction. Candela,
+Gonz\'alez-S\'anchez and Szegedy \cite[Theorem~1.9]{CGS} already suffice for
+qualitative decay. We give polynomial dependence using bounded-torsion
+additive combinatorics. In particular we need no inverse theorem of order
+higher than three.
+
+Tang, Zhu, Bai, Wang and Chen \cite[Theorem~1.1]{Tang} determine the smallest
+number of active questions per player at which four-player commuting
+perfection can escape GHZ-equatorial strategies. The distinction between
+escaping that class and obtaining~\eqref{eq:bias} is quantitative. A single
+failure of phase factorization gives no decay rate as the number of questions
+grows. We discuss the Klein example in Section~\ref{sec:scope}. Our joint law
+is supported on just $|A|^2$ of the $|A|^4$ possible tuples. Thus the
+independence requirement of the free-game bound in \cite[Theorem~1.4]{BB}
+fails. The finite-field line games of \cite[Theorem~1.5]{BB} have a predicate
+on a further scalar linear form and hypotheses on the characteristic which
+are also absent here.
+
+\paragraph{Conventions.}
+Write $\T=\R/\Z$, $e(t)=\exp(2\pi\mathrm i t)$, and use uniform probability
+for all finite averages unless weights are specified. For a biadditive form
+$B:G^2\to\T$ write $B\tr(x,y)=B(y,x)$ and
+$\im B=\{B(x,\cdot):x\in G\}$, the image of its row homomorphism.
+Set $\ell(B)=\log_2|\im B|$. Use $\ell$ also for the logarithm
+of the image size of any homomorphism. It is subadditive under addition
+and cannot increase under precomposition or postcomposition. Alternating
+means $B(x,x)=0$ for every $x$. This implies $B\tr=-B$ even at the prime
+two, where the converse can fail. A function $Q:G\to\T$ is quadratic if
+\[
+  \partial^2 Q(x,y)=Q(x+y)-Q(x)-Q(y)+Q(0)
+\]
+is biadditive. Equivalently all third additive differences vanish. Indeed
+the vanishing makes second differences independent of their base point,
+and $\partial_{u+v}=\partial_u+\partial_v+\partial_u\partial_v$ gives additivity.
+We allow linear and constant terms.
+
+\input{obstruction}
+\input{strategy}
+\input{inverse}
+\input{bounds}
+\input{minimum}
+\input{binary}
+\input{scope}
+\input{references}
+\end{document}
